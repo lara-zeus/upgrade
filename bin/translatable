@@ -81,14 +81,14 @@ render(<<<HTML
 
         <br />
 
-        <strong>composer remove filament/spatie-laravel-translatable-plugin --no-update</strong>
+        <strong class="text-teal-500">composer remove filament/spatie-laravel-translatable-plugin --no-update</strong>
       
         <br />
       
         Then add the new one:
         <br />
       
-        <strong>composer require lara-zeus/spatie-translatable -W --no-update</strong>
+        <strong class="text-teal-500">composer require lara-zeus/spatie-translatable -W --no-update</strong>
 
         <br /> <br />
 
@@ -96,7 +96,7 @@ render(<<<HTML
 
         <br />
 
-        <strong>composer update</strong>
+        <strong class="text-teal-500">composer update</strong>
 
         <br /> <br />
 
