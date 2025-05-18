@@ -1,11 +1,11 @@
 {
-    "name": "lara-zeus/translatable-upgrade",
-    "description": "upgrade filament translatable to use lara zeus translatable",
+    "name": "lara-zeus/upgrade",
+    "description": "upgrade all lara zeus plugins",
     "license": "MIT",
-    "homepage": "https://github.com/lara-zeus/spatie-translatable",
+    "homepage": "https://github.com/lara-zeus/upgrade",
     "support": {
-        "issues": "https://github.com/lara-zeus/spatie-translatable/issues",
-        "source": "https://github.com/lara-zeus/spatie-translatable"
+        "issues": "https://github.com/lara-zeus/upgrade/issues",
+        "source": "https://github.com/lara-zeus/upgrade"
     },
     "require": {
         "php": "^8.1",
@@ -17,11 +17,11 @@
     },
     "autoload": {
         "psr-4": {
-            "SpatieTranslatable\\Upgrade\\": "src"
+            "LaraZeus\\Upgrade\\": "src"
         }
     },
     "bin": [
-        "bin/translatable"
+        "bin/upgrade"
     ],
     "config": {
         "sort-packages": true

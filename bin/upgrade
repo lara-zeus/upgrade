@@ -9,15 +9,15 @@ render(<<<'HTML'
     <div>
         <div class="space-y-1">
             <div class="py-1 px-3 bg-teal-600 text-teal-50">
-                <strong>Translatable</strong> Upgrade
+                <strong>Lara Zeus</strong> Upgrade
             </div>
 
             <div>
-                Welcome to the <strong>Translatable</strong> upgrade process!
+                Welcome to the <strong>Lara Zeus</strong> upgrade process!
 
                 <br />
 
-                This script will attempt to update the namespaces to match the new Translatable plugin
+                This script will attempt to update all the configuration for zeus
             </div>
 
             <div>
@@ -37,11 +37,7 @@ render(<<<'HTML'
     </div>
 HTML);
 
-$directories = $argv[1] ?? ask(<<<HTML
-    <span class="bg-teal-600 text-teal-50 mr-1">
-        Please provide a comma-separated list of directories to process breaking changes in (e.g. app, app-modules, src):
-    </span>
-    HTML) ?: 'app';
+$directories = 'config';
 
 render(<<<HTML
     <p class="bg-green-600 text-green-50">
@@ -60,7 +56,7 @@ foreach (explode(',', $directories) as $directory) {
         </p>
         HTML);
 
-    exec("{$rectorScriptPath} process {$directory} --config vendor/lara-zeus/translatable-upgrade/src/rector.php --clear-cache");
+    exec("{$rectorScriptPath} process {$directory} --config vendor/lara-zeus/upgrade/src/rector.php --clear-cache");
 
     render(<<<HTML
         <p class="pt-2">
@@ -69,29 +65,50 @@ foreach (explode(',', $directories) as $directory) {
         HTML);
 }
 
+$requireCommands = [];
+
+$composer = json_decode(
+        file_get_contents('composer.json'),
+        true,
+        512,
+    JSON_THROW_ON_ERROR
+)['require'];
+
+foreach ($composer as $package => $version) {
+    if ($package === 'lara-zeus/upgrade') {
+        continue;
+    }
+
+    if (! str_starts_with($package, 'lara-zeus/')) {
+        continue;
+    }
+
+    if (str_starts_with($package, 'lara-zeus/')) {
+        $newVersion = (float) str_replace('^','',$version) + 1.0;
+        $requireCommands[] = "composer require {$package}:\"^{$newVersion}.0\" -W --no-update";
+    }
+
+}
+
+$requireCommands = implode("</strong><br /><strong>", $requireCommands);
+
 render(<<<HTML
     <div>
         <span class="bg-green-600 text-green-50">
             Now you're ready to update your Composer dependencies!
         </span>
 
-        <br /> <br />
-
-        First remove the old plugin:
-
-        <br />
-
-        <strong class="text-teal-500">composer remove filament/spatie-laravel-translatable-plugin --no-update</strong>
-      
+        
         <br />
       
-        Then add the new one:
-        <br />
+        First require new versions of lara zeus packages:
+
+        <br /><br />
+
+        <strong>{$requireCommands}</strong>
+
+        <br /><br />
       
-        <strong class="text-teal-500">composer require lara-zeus/spatie-translatable -W --no-update</strong>
-
-        <br /> <br />
-
         And then run:
 
         <br />

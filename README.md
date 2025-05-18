@@ -1,5 +1,5 @@
 # Install it:
-`composer require translatable-upgrade`
+`composer require lara-zeus/upgrade`
 
 # Run:
-`vendor/bin/translatable`
+`vendor/bin/upgrade`
